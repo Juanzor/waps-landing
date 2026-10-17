@@ -129,4 +129,25 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.addEventListener('scroll', highlightNav, { passive: true });
+
+  // ===== Tour / Screenshots Gallery Tabs =====
+  const tourTabs = document.querySelectorAll('.tour-tab');
+  const tourPanels = document.querySelectorAll('.tour-panel');
+
+  if (tourTabs.length > 0 && tourPanels.length > 0) {
+    tourTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('data-target');
+        
+        tourTabs.forEach(t => t.classList.remove('active'));
+        tourPanels.forEach(p => p.classList.remove('active'));
+        
+        tab.classList.add('active');
+        const targetPanel = document.getElementById(targetId);
+        if (targetPanel) {
+          targetPanel.classList.add('active');
+        }
+      });
+    });
+  }
 });
